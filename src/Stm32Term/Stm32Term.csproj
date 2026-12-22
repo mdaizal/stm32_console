@@ -2,6 +2,9 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
+    <AssemblyName>stm32term</AssemblyName>
+    <RootNamespace>Stm32Term</RootNamespace>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>

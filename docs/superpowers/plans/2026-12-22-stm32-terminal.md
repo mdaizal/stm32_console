@@ -1,6 +1,6 @@
 # STM32 Terminal Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
 **Goal:** A terminal app that shows any serial output from an STM32.
 
@@ -29,21 +29,21 @@ view change can replay them.
 Files: `src/Stm32Term/{Models,ByteText,LineAssembler,HexInput}.cs`, tests of the same names.
 Produces: `LineAssembler(ViewMode)`, `.Feed(LinkEvent)`, `.Tick(DateTime)`, `.Preview`, `.Lines` callback;
 `ByteText.Text/Hex/Width/Wrap/Readability`; `HexInput.TryParse`.
-- [ ] Tests: text, binary, mixed, split chunks, idle gap, bare CR, 256-byte cap, every byte accounted for
-- [ ] Implement, tests pass, commit
+- [x] Tests: text, binary, mixed, split chunks, idle gap, bare CR, 256-byte cap, every byte accounted for
+- [x] Implement, tests pass, commit
 
 ### Task 2: Link
 Files: `src/Stm32Term/{Links,SerialLink,DemoLink,UartSim,LinkWorker,PortFinder,BaudProbe}.cs`, tests.
 Produces: `ILink {Open, Read, Write, SetBaud, Dispose}`, `LinkWorker.Events`, `.Send`, `.SetBaud`, `.Probe`.
-- [ ] Tests: probe picks the true rate from simulated UART waveforms; reconnect after read failure; port identification
-- [ ] Implement, tests pass, commit
+- [x] Tests: probe picks the true rate from simulated UART waveforms; reconnect after read failure; port identification
+- [x] Implement, tests pass, commit
 
 ### Task 3: Logging and screen
 Files: `src/Stm32Term/{CaptureLog,Session,Screen,TerminalWriter,App,Options,Program}.cs`, tests.
-- [ ] Tests: raw log identical to input, unwritable folder, frame size at several terminal sizes, option parsing
-- [ ] Implement, tests pass, commit
+- [x] Tests: raw log identical to input, unwritable folder, frame size at several terminal sizes, option parsing
+- [x] Implement, tests pass, commit
 
 ### Task 4: Real run
-- [ ] Demo mode in tmux: views, send, log, speed detection, resize, quit restores the terminal
-- [ ] Real `SerialPort` against a pseudo-terminal, including disconnect and reconnect
-- [ ] README, commit
+- [x] Demo mode in tmux: views, send, log, speed detection, resize, quit restores the terminal
+- [x] Real `SerialPort` against a pseudo-terminal, including disconnect and reconnect
+- [x] README, commit

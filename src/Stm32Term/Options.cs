@@ -10,6 +10,7 @@ public sealed record Options
     public ViewMode Mode { get; init; } = ViewMode.Auto;
     public string? LogDir { get; init; }
     public bool Demo { get; init; }
+    public bool NoEcho { get; init; }
     public bool List { get; init; }
     public bool Help { get; init; }
 
@@ -23,6 +24,7 @@ public sealed record Options
           --format <8N1>       data bits, parity (N, E, O), stop bits
           --view <mode>        auto, text or hex (default auto)
           --log <folder>       start logging to this folder right away
+          --no-echo            hide the data you send (local echo off)
           --demo               use a simulated board
           --list               list the serial ports and exit
           -h, --help           show this help
@@ -58,6 +60,7 @@ public sealed record Options
                     break;
                 case "--log": o = o with { LogDir = value }; break;
                 case "--demo": o = o with { Demo = true }; break;
+                case "--no-echo": o = o with { NoEcho = true }; break;
                 case "--list": o = o with { List = true }; break;
                 case "-h" or "--help": o = o with { Help = true }; break;
                 default:

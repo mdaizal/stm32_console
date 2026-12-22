@@ -31,6 +31,24 @@ public sealed class SessionTests : IDisposable
     }
 
     [Fact]
+    public void Local_echo_off_hides_only_sent_lines_and_on_brings_them_back()
+    {
+        using var s = new Session(ViewMode.Auto);
+        s.StartLog(_dir, T0);
+        s.SetLocalEcho(false);
+        s.Add(new(T0, EventKind.Tx, "makan\r\n"u8.ToArray()));
+        s.Add(LinkEvent.Info(T0, "notice"));
+        s.Add(Rx("makan\r\n"u8.ToArray()));
+        Assert.Equal([LineKind.Info, LineKind.Info, LineKind.Text], s.Lines.Select(l => l.Kind));
+        s.SetMode(ViewMode.Text);
+        Assert.DoesNotContain(s.Lines, l => l.Kind == LineKind.Sent);
+        s.SetLocalEcho(true);
+        Assert.Equal([LineKind.Info, LineKind.Sent, LineKind.Info, LineKind.Text], s.Lines.Select(l => l.Kind));
+        s.StopLog();
+        Assert.Contains("SENT makan", File.ReadAllText(Directory.GetFiles(_dir, "*.log").Single()));
+    }
+
+    [Fact]
     public void Two_logs_in_the_same_second_do_not_overwrite()
     {
         using var s = new Session(ViewMode.Auto);
@@ -151,6 +169,18 @@ public class ScreenTests
     }
 
     [Fact]
+    public void Header_says_when_local_echo_is_off_and_all_keys_fit_80_columns()
+    {
+        using var s = Filled(1);
+        Assert.DoesNotContain("Echo off", Render(State(s))[0]);
+        s.SetLocalEcho(false);
+        var rows = Render(State(s));
+        Assert.Contains("Echo off", rows[0]);
+        Assert.Contains("F8 Echo", rows[^1]);
+        Assert.Contains("Tab Hex", rows[^1]);
+    }
+
+    [Fact]
     public void Long_lines_wrap_instead_of_being_cut()
     {
         using var s = new Session(ViewMode.Auto);
@@ -174,6 +204,13 @@ public class OptionsTests
     {
         var o = Options.Parse([]).Options!;
         Assert.Equal((null, 115200, "8N1", ViewMode.Auto, null, false), (o.Port, o.Baud, o.Format.ToString(), o.Mode, o.LogDir, o.Demo));
+    }
+
+    [Fact]
+    public void Local_echo_option()
+    {
+        Assert.False(Options.Parse([]).Options!.NoEcho);
+        Assert.True(Options.Parse(["--no-echo"]).Options!.NoEcho);
     }
 
     [Fact]
@@ -244,6 +281,16 @@ public class UiTests
         r.Press(ConsoleKey.F3); r.Type("250000"); r.Press(ConsoleKey.Enter);
         Assert.Equal(250000, r.Baud);
         Assert.Null(r.Ui.Picker);
+    }
+
+    [Fact]
+    public void F8_switches_local_echo()
+    {
+        using var r = new Rig();
+        r.Press(ConsoleKey.F8);
+        Assert.False(r.Session.LocalEcho);
+        r.Press(ConsoleKey.F8);
+        Assert.True(r.Session.LocalEcho);
     }
 
     [Fact]

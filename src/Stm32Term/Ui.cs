@@ -97,6 +97,10 @@ public sealed class Ui(Session session, UiActions actions, string logDir, string
                 else session.StartLog(logDir, DateTime.Now);
                 break;
             case ConsoleKey.F7: _ending = (_ending + 1) % Endings.Length; break;
+            case ConsoleKey.F8:
+                session.SetLocalEcho(!session.LocalEcho);
+                Anchor = null;
+                break;
             case ConsoleKey.Tab: HexInput = !HexInput; break;
             case ConsoleKey.PageUp: Scroll(-page); break;
             case ConsoleKey.PageDown: Scroll(page); break;

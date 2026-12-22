@@ -46,6 +46,7 @@ dotnet publish src/Stm32Term -c Release -r win-x64 --self-contained -p:PublishSi
 | F5, PgUp, PgDn, arrows, Home, End | Pause and scroll. Capture continues while paused |
 | F6 | Start or stop logging |
 | F7 | Line ending added to sent text: CR LF, LF, CR, none |
+| F8 | Local echo: show or hide the data you send. Logs always record it |
 | Tab | Send as text or as hex (`AA 55 0D`) |
 | Ctrl+L | Clear |
 | F10, Ctrl+C | Quit |
@@ -68,6 +69,8 @@ A log is two files: `capture-….bin` with the exact received bytes and `capture
   parity is `--format 7E1`, and "9 bits (including parity)" is `--format 8E1`.
 - **Silence:** the ST-Link's port is wired to one particular UART, on many Nucleo-64 boards USART2.
   Check your board's manual, and that the firmware prints to that UART.
+- **Everything you type appears twice:** the green `<<` line is this app, the other is your firmware
+  sending it back. Press F8 or start with `--no-echo` to hide the first.
 - **Access denied:** close other serial programs, such as the one in STM32CubeIDE. On Linux, add yourself to
   the `dialout` group and sign in again.
 

@@ -20,6 +20,10 @@ public sealed class Session : IDisposable
     }
 
     public ViewMode Mode { get; private set; }
+
+    /// <summary>Whether sent data is shown. The log records it either way.</summary>
+    public bool LocalEcho { get; private set; } = true;
+
     public IReadOnlyList<Line> Lines => _lines;
     public IReadOnlyList<Line> Preview => _assembler.Preview;
     public int HistoryBytes { get; private set; }
@@ -59,6 +63,12 @@ public sealed class Session : IDisposable
         FirstLine = 0;
         _assembler = new LineAssembler(mode, AddLine);
         foreach (var e in _history) _assembler.Feed(e);
+    }
+
+    public void SetLocalEcho(bool on)
+    {
+        LocalEcho = on;
+        SetMode(Mode);
     }
 
     public void Clear()
@@ -109,6 +119,7 @@ public sealed class Session : IDisposable
 
     void AddLine(Line line)
     {
+        if (line.Kind == LineKind.Sent && !LocalEcho) return;
         _lines.Add(line);
         if (_lines.Count <= MaxLines) return;
         int drop = MaxLines / 10;

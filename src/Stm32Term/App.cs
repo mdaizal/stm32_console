@@ -6,6 +6,7 @@ public static class App
     public static void Run(Options options, string? port)
     {
         using var session = new Session(options.Mode);
+        session.SetLocalEcho(!options.NoEcho);
         LinkWorker? worker = null;
         LinkSettings Settings() => worker?.Settings ?? new LinkSettings(port ?? "no port", options.Baud, options.Format);
 

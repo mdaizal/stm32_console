@@ -52,7 +52,7 @@ public static class Screen
             rows.Add(InputRow(s, width));
             rows.Add(new Row(new Span(s.Picker != null
                 ? " Up/Down choose  Enter OK  Esc cancel"
-                : " F10 Quit  F2 Port  F3 Speed  F4 View  F5 Pause  F6 Log  F7 Ending  Tab Hex", Style.Dim)));
+                : "F10 Quit  F2 Port  F3 Baud  F4 View  F5 Pause  F6 Log  F7 EOL  F8 Echo  Tab Hex", Style.Dim)));
         }
         while (rows.Count < height) rows.Add(Row.Empty);
         return [.. rows.Take(height).Select(r => Clip(r, width))];
@@ -62,6 +62,7 @@ public static class Screen
         new($" {s.Link.Port}  {s.Link.Baud} {s.Link.Format}  ", Style.Normal),
         s.Connected ? new("● connected", Style.Good) : new("○ waiting", Style.Bad),
         new($"  {s.Session.Mode} view  RX {s.Received.ToString("N0", CultureInfo.InvariantCulture)} B", Style.Normal),
+        new(s.Session.LocalEcho ? "" : "  Echo off", Style.Accent),
         new(s.Session.IsLogging ? "  ● LOG" : "", Style.Bad));
 
     static Row Rule(int width, string label) => label.Length == 0 || label.Length + 4 > width

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Stm32Term/Stm32Term.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Stm32Term.Tests/Stm32Term.Tests.csproj" />
+  </Folder>
+</Solution>

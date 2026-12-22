@@ -1,0 +1,6 @@
+bin/
+obj/
+.vs/
+*.user
+capture-*.bin
+capture-*.log
